@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📧 Email Desktop Agent - Complete Project Documentation</title>
+    <style>
+        /* ===== GLOBAL STYLES ===== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #e0e0e0;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        /* ===== HERO / TITLE SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, transparent 70%);
+            animation: pulse 6s ease-in-out infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        .hero h1 {
+            font-size: 3em;
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 1;
+        }
+        .hero .subtitle {
+            font-size: 1.3em;
+            color: rgba(255,255,255,0.85);
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        .hero .badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 25px;
+            margin-top: 20px;
+            font-size: 0.95em;
+            color: #fff;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ===== TABLE OF CONTENTS ===== */
+        .toc {
+            max-width: 900px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 30px 40px;
+            backdrop-filter: blur(10px);
+        }
+        .toc h2 { color: #a78bfa; margin-bottom: 15px; font-size: 1.5em; }
+        .toc ol { padding-left: 25px; }
+        .toc li { margin: 8px 0; }
+        .toc a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 1.05em;
+            transition: color 0.3s;
+        }
+        .toc a:hover { color: #c4b5fd; text-decoration: underline; }
+
+        /* ===== CONTENT CONTAINER ===== */
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 10px 20px 60px;
+        }
+
+        /* ===== SECTION CARDS ===== */
+        .section {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 35px 40px;
+            margin: 35px 0;
+            backdrop-filter: blur(10px);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: #a78bfa;
+            margin-bottom: 18px;
+            border-bottom: 2px solid rgba(167,139,250,0.3);
+            padding-bottom: 10px;
+        }
+        h3 {
+            font-size: 1.35em;
+            color: #93c5fd;
+            margin: 22px 0 10px;
+        }
+        h4 {
+            font-size: 1.1em;
+            color: #fbbf24;
+            margin: 16px 0 8px;
+        }
+
+        p { margin: 10px 0; }
+
+        /* ===== HIGHLIGHTED BOXES ===== */
+        .highlight-box {
+            background: rgba(167,139,250,0.1);
+            border-left: 4px solid #a78bfa;
+            padding: 18px 22px;
+            border-radius: 0 10px 10px 0;
+            margin: 18px 0;
+        }
+        .highlight-box.green {
+            background: rgba(52,211,153,0.1);
+            border-left-color: #34d399;
+        }
+        .highlight-box.blue {
+            background: rgba(96,165,250,0.1);
+            border-left-color: #60a5fa;
+        }
+        .highlight-box.orange {
+            background: rgba(251,191,36,0.1);
+            border-left-color: #fbbf24;
+        }
+        .highlight-box.red {
+            background: rgba(248,113,113,0.1);
+            border-left-color: #f87171;
+        }
+
+        /* ===== ANALOGY CARDS ===== */
+        .analogy {
+            background: linear-gradient(135deg, rgba(96,165,250,0.12), rgba(167,139,250,0.12));
+            border: 1px dashed rgba(147,197,253,0.4);
+            border-radius: 12px;
+            padding: 20px 24px;
+            margin: 16px 0;
+        }
+        .analogy .emoji-big { font-size: 2em; display: block; margin-bottom: 8px; }
+
+        /* ===== CODE BLOCKS ===== */
+        pre {
+            background: #1a1a2e;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 18px 22px;
+            overflow-x: auto;
+            font-size: 0.92em;
+            line-height: 1.7;
+            margin: 14px 0;
+        }
+        code {
+            font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+            color: #c4b5fd;
+        }
+        pre code { color: #e2e8f0; }
+        .keyword { color: #c084fc; }
+        .string { color: #86efac; }
+        .comment { color: #6b7280; font-style: italic; }
+        .function { color: #93c5fd; }
+        .number { color: #fbbf24; }
+        .important { color: #f87171; font-weight: bold; }
+
+        /* ===== TABLES ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th {
+            background: rgba(167,139,250,0.2);
+            color: #c4b5fd;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 11px 16px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        tr:hover td { background: rgba(255,255,255,0.03); }
+
+        /* ===== LISTS ===== */
+        ul, ol { padding-left: 28px; margin: 10px 0; }
+        li { margin: 6px 0; }
+
+        /* ===== FLOWCHART ===== */
+        .flowchart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+            margin: 30px 0;
+        }
+        .flow-box {
+            background: linear-gradient(135deg, rgba(96,165,250,0.15), rgba(167,139,250,0.15));
+            border: 2px solid rgba(147,197,253,0.4);
+            border-radius: 14px;
+            padding: 18px 30px;
+            text-align: center;
+            min-width: 280px;
+            max-width: 500px;
+            position: relative;
+        }
+        .flow-box.start {
+            background: linear-gradient(135deg, rgba(52,211,153,0.2), rgba(96,165,250,0.2));
+            border-color: #34d399;
+        }
+        .flow-box.decision {
+            background: linear-gradient(135deg, rgba(251,191,36,0.15), rgba(251,146,60,0.15));
+            border-color: #fbbf24;
+            transform: rotate(0deg);
+            border-radius: 8px;
+        }
+        .flow-box.action {
+            background: linear-gradient(135deg, rgba(167,139,250,0.2), rgba(192,132,252,0.2));
+            border-color: #a78bfa;
+        }
+        .flow-box.end {
+            background: linear-gradient(135deg, rgba(248,113,113,0.15), rgba(251,146,60,0.15));
+            border-color: #f87171;
+        }
+        .flow-box .flow-title {
+            font-weight: 700;
+            font-size: 1.05em;
+            color: #fff;
+        }
+        .flow-box .flow-desc {
+            font-size: 0.9em;
+            color: rgba(255,255,255,0.7);
+            margin-top: 4px;
+        }
+        .flow-arrow {
+            font-size: 1.8em;
+            color: rgba(167,139,250,0.6);
+            line-height: 1;
+            padding: 4px 0;
+        }
+
+        /* ===== FILE MAP / ARCHITECTURE ===== */
+        .file-map {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .file-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .file-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(167,139,250,0.5);
+        }
+        .file-card .file-name {
+            font-size: 1.1em;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 6px;
+        }
+        .file-card .file-role {
+            font-size: 0.88em;
+            color: #93c5fd;
+            margin-bottom: 8px;
+            font-style: italic;
+        }
+
+        /* ===== CONNECTION DIAGRAM ===== */
+        .connection-diagram {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            margin: 25px 0;
+            padding: 25px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.06);
+        }
+        .conn-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .conn-box {
+            background: rgba(167,139,250,0.18);
+            border: 1px solid rgba(167,139,250,0.35);
+            border-radius: 10px;
+            padding: 10px 18px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 0.92em;
+            min-width: 140px;
+        }
+        .conn-box.main { border-color: #34d399; background: rgba(52,211,153,0.18); color: #6ee7b7; }
+        .conn-box.config { border-color: #fbbf24; background: rgba(251,191,36,0.15); color: #fcd34d; }
+        .conn-box.utils { border-color: #93c5fd; background: rgba(96,165,250,0.15); color: #93c5fd; }
+        .conn-box.gui { border-color: #c084fc; background: rgba(192,132,252,0.15); color: #d8b4fe; }
+        .conn-box.data { border-color: #fb923c; background: rgba(251,146,60,0.12); color: #fdba74; }
+        .conn-arrow { font-size: 1.3em; color: rgba(255,255,255,0.3); }
+
+        /* ===== LIBRARY CARDS ===== */
+        .lib-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 18px 0;
+        }
+        .lib-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 18px 20px;
+        }
+        .lib-card .lib-name {
+            font-weight: 700;
+            color: #fbbf24;
+            font-size: 1.05em;
+        }
+        .lib-card .lib-type {
+            font-size: 0.8em;
+            color: rgba(255,255,255,0.45);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+        }
+
+        /* ===== STEP INDICATOR ===== */
+        .step {
+            display: flex;
+            gap: 18px;
+            align-items: flex-start;
+            margin: 16px 0;
+        }
+        .step-num {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            font-weight: 700;
+            font-size: 1.1em;
+        }
+        .step-content { flex: 1; }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255,255,255,0.35);
+            font-size: 0.9em;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            margin-top: 40px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2em; }
+            .file-map, .lib-grid { grid-template-columns: 1fr; }
+            .section { padding: 22px 18px; }
+            .conn-row { flex-direction: column; }
+        }
+
+        /* ===== RULE DIAGRAM ===== */
+        .rule-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 18px 22px;
+            margin: 12px 0;
+        }
+        .rule-card .rule-name {
+            font-weight: 700;
+            font-size: 1.05em;
+            margin-bottom: 6px;
+        }
+        .rule-card .rule-if { color: #fbbf24; }
+        .rule-card .rule-then { color: #34d399; }
+
+        /* ===== TYPES GRID ===== */
+        .types-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 18px 0;
+        }
+        .type-card {
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .type-card:hover { transform: translateY(-3px); }
+        .type-card .type-emoji { font-size: 2.2em; margin-bottom: 8px; }
+        .type-card .type-title { font-weight: 700; color: #c4b5fd; margin-bottom: 5px; }
+        @media (max-width: 700px) { .types-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<!-- ============================================================ -->
+<!--                      HERO / TITLE SECTION                     -->
+<!-- ============================================================ -->
+<div class="hero">
+    <h1>📧 Email Desktop Agent</h1>
+    <p class="subtitle">A Complete Agentic AI Project — Explained Like You're 10 Years Old! 🧒</p>
+    <div class="badge">🎓 MPhil Project &bull; Expert System &bull; Python &bull; Experta Framework</div>
+</div>
+
+
+<!-- ============================================================ -->
+<!--                     TABLE OF CONTENTS                         -->
+<!-- ============================================================ -->
+<div class="toc">
+    <h2>📋 What's Inside This Document?</h2>
+    <ol>
+        <li><a href="#what-is-agent">🤖 What is an Agent? (The Basic Idea)</a></li>
+        <li><a href="#agentic-ai">🧠 What is Agentic AI?</a></li>
+        <li><a href="#types-agentic">📦 Types of Agentic AI</a></li>
+        <li><a href="#desktop-agent">🖥️ What is a Desktop Agent?</a></li>
+        <li><a href="#expert-system">📚 What is an Expert System?</a></li>
+        <li><a href="#project-overview">📧 Our Project - Email Desktop Agent</a></li>
+        <li><a href="#files-explained">📂 All Project Files Explained</a></li>
+        <li><a href="#files-connected">🔗 How Files Are Connected</a></li>
+        <li><a href="#flowchart">📊 Project Flowchart Diagram</a></li>
+        <li><a href="#tools-libraries">🛠️ Tools, Frameworks &amp; Libraries Used</a></li>
+        <li><a href="#code-explanation">💻 Code Explanation (File by File)</a></li>
+        <li><a href="#how-to-run">🚀 How to Run This Project</a></li>
+        <li><a href="#summary">✅ Final Summary</a></li>
+    </ol>
+</div>
+
+<div class="container">
+
+<!-- ============================================================ -->
+<!--           SECTION 1: WHAT IS AN AGENT?                        -->
+<!-- ============================================================ -->
+<div class="section" id="what-is-agent">
+    <h2>🤖 Section 1: What is an Agent?</h2>
+
+    <div class="analogy">
+        <span class="emoji-big">🏠</span>
+        <strong>Imagine This:</strong> You have a robot helper at home. You tell it: <em>"Clean my room every day at 5 PM."</em> The robot <strong>sees</strong> the dirty room, <strong>thinks</strong> about what to clean, <strong>decides</strong> to sweep the floor and arrange the books, and then <strong>does it</strong> — all by itself!
+    </div>
+
+    <p>That robot is <strong>an Agent</strong>! 🤖</p>
+
+    <div class="highlight-box green">
+        <h4>📖 Simple Definition:</h4>
+        <p>An <strong>Agent</strong> is a computer program (or robot) that can:</p>
+        <ol>
+            <li><strong>👀 See / Observe</strong> — Look at the world around it (read emails, see files, check time)</li>
+            <li><strong>🧠 Think / Decide</strong> — Use some rules or intelligence to figure out what to do</li>
+            <li><strong>🦾 Act / Do</strong> — Actually do something (move a file, send a reply, mark an email)</li>
+            <li><strong>🔄 Repeat</strong> — Keep doing this again and again, on its own!</li>
+        </ol>
+    </div>
+
+    <div class="highlight-box blue">
+        <h4>🔑 The Key Idea:</h4>
+        <p>An agent works <strong>on its own</strong> (autonomously). You don't need to tell it what to do every single time. You set it up ONCE and it keeps working!</p>
+    </div>
+
+    <h3>🧑‍🤝‍🧑 Real-World Examples of Agents:</h3>
+    <table>
+        <tr><th>📌 Example</th><th>What It Does</th></tr>
+        <tr><td>🔔 Alarm Clock</td><td>Checks the time → Rings when time matches</td></tr>
+        <tr><td>🌡️ Thermostat</td><td>Checks temperature → Turns heater on/off automatically</td></tr>
+        <tr><td>📧 Spam Filter</td><td>Reads emails → Moves junk to spam folder</td></tr>
+        <tr><td>🤖 Siri/Alexa</td><td>Listens to voice → Responds with answers</td></tr>
+        <tr><td>🚗 Self-Driving Car</td><td>Sees the road → Steers, brakes, accelerates by itself</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 2: WHAT IS AGENTIC AI?                      -->
+<!-- ============================================================ -->
+<div class="section" id="agentic-ai">
+    <h2>🧠 Section 2: What is Agentic AI?</h2>
+
+    <div class="analogy">
+        <span class="emoji-big">🧒</span>
+        <strong>Think of it like this:</strong> Regular AI is like a <strong>calculator</strong> — you ask it a question, it gives you ONE answer, and then it stops.
+        <br><br>
+        <strong>Agentic AI</strong> is like a <strong>smart student</strong> — you give it a homework assignment, and it figures out all the steps by itself, finishes the whole thing, and gives you the result! 📝
+    </div>
+
+    <div class="highlight-box">
+        <h4>📖 Simple Definition:</h4>
+        <p><strong>Agentic AI</strong> = AI that can <strong>plan, decide, and act on its own</strong> to complete tasks. It doesn't just answer one question — it handles entire jobs from start to finish!</p>
+    </div>
+
+    <h3>🔄 How is Agentic AI Different from Regular AI?</h3>
+    <table>
+        <tr><th>Feature</th><th>🤖 Regular AI (like ChatGPT)</th><th>🧠 Agentic AI (like our Agent)</th></tr>
+        <tr><td>Works on its own?</td><td>❌ No — needs you to ask each time</td><td>✅ Yes — runs automatically</td></tr>
+        <tr><td>Takes actions?</td><td>❌ No — just gives answers</td><td>✅ Yes — moves files, sends emails, etc.</td></tr>
+        <tr><td>Has memory?</td><td>⚠️ Limited</td><td>✅ Remembers what it did</td></tr>
+        <tr><td>Follows rules?</td><td>⚠️ General knowledge</td><td>✅ YOUR specific rules</td></tr>
+        <tr><td>Keeps running?</td><td>❌ No — stops after 1 response</td><td>✅ Yes — runs 24/7 on your computer</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 3: TYPES OF AGENTIC AI                      -->
+<!-- ============================================================ -->
+<div class="section" id="types-agentic">
+    <h2>📦 Section 3: Types of Agentic AI</h2>
+
+    <p>There are many types of AI agents. Here are the main ones:</p>
+
+    <div class="types-grid">
+        <div class="type-card">
+            <div class="type-emoji">🔄</div>
+            <div class="type-title">Simple Reflex Agent</div>
+            <p>Follows simple IF-THEN rules. Example: "IF door bell rings THEN open door."</p>
+        </div>
+        <div class="type-card">
+            <div class="type-emoji">📊</div>
+            <div class="type-title">Model-Based Agent</div>
+            <p>Keeps a "model" of the world in its mind. Remembers what happened before.</p>
+        </div>
+        <div class="type-card">
+            <div class="type-emoji">🎯</div>
+            <div class="type-title">Goal-Based Agent</div>
+            <p>Has a specific goal and works toward it. Example: "Get me the cheapest flight."</p>
+        </div>
+        <div class="type-card">
+            <div class="type-emoji">⭐</div>
+            <div class="type-title">Utility-Based Agent</div>
+            <p>Picks the BEST option among many. Example: "Find the fastest AND cheapest route."</p>
+        </div>
+        <div class="type-card">
+            <div class="type-emoji">📚</div>
+            <div class="type-title">Learning Agent</div>
+            <p>Learns from experience and gets better over time. Uses Machine Learning.</p>
+        </div>
+        <div class="type-card" style="border-color: #34d399; background: rgba(52,211,153,0.1);">
+            <div class="type-emoji">🖥️</div>
+            <div class="type-title">Desktop Agent ⬅️ OUR PROJECT!</div>
+            <p>Runs on your computer and automates desktop tasks like email, files, etc.</p>
+        </div>
+    </div>
+
+    <div class="highlight-box green">
+        <h4>🎯 Our Project Uses:</h4>
+        <p>Our <strong>Email Desktop Agent</strong> is a combination of a <strong>Simple Reflex Agent</strong> (uses IF-THEN rules) running as a <strong>Desktop Agent</strong> (works on your computer to manage emails). It uses an <strong>Expert System</strong> to make decisions!</p>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 4: WHAT IS A DESKTOP AGENT?                 -->
+<!-- ============================================================ -->
+<div class="section" id="desktop-agent">
+    <h2>🖥️ Section 4: What is a Desktop Agent?</h2>
+
+    <div class="analogy">
+        <span class="emoji-big">🏢</span>
+        <strong>Imagine:</strong> You hired a personal assistant who sits at YOUR desk, uses YOUR computer, and handles YOUR emails, files and tasks — while you go do something else. That's a Desktop Agent!
+    </div>
+
+    <div class="highlight-box blue">
+        <h4>📖 Simple Definition:</h4>
+        <p>A <strong>Desktop Agent</strong> is a program that runs on your personal computer (desktop/laptop) and automatically does tasks for you — like sorting emails, organizing files, monitoring resources, etc.</p>
+    </div>
+
+    <h3>💡 What Makes a Desktop Agent Special?</h3>
+    <ul>
+        <li>🖥️ <strong>Runs locally</strong> — Works on YOUR computer, not on the internet</li>
+        <li>🔒 <strong>Private</strong> — Your data stays on your computer</li>
+        <li>⚡ <strong>Always available</strong> — Works even without fast internet</li>
+        <li>🛡️ <strong>Safe</strong> — Monitors system resources so it doesn't crash your computer</li>
+        <li>🔄 <strong>Automatic</strong> — Runs by itself, checks for new tasks periodically</li>
+    </ul>
+
+    <h3>📧 Our Desktop Agent Does This:</h3>
+    <ol>
+        <li>📬 <strong>Reads emails</strong> from your Gmail/Outlook account</li>
+        <li>🏷️ <strong>Classifies emails</strong> as Spam, Important, Newsletter, or General</li>
+        <li>📁 <strong>Moves emails</strong> to the correct folders automatically</li>
+        <li>⭐ <strong>Flags important emails</strong> so you see them first</li>
+        <li>✉️ <strong>Sends auto-replies</strong> to important senders (optional)</li>
+        <li>💻 <strong>Monitors your computer</strong> (RAM, CPU) so it doesn't slow things down</li>
+    </ol>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 5: WHAT IS AN EXPERT SYSTEM?                -->
+<!-- ============================================================ -->
+<div class="section" id="expert-system">
+    <h2>📚 Section 5: What is an Expert System?</h2>
+
+    <div class="analogy">
+        <span class="emoji-big">👨‍⚕️</span>
+        <strong>Like a Doctor's Brain:</strong> When you go to a doctor and say "I have a headache and fever," the doctor thinks:
+        <br>🔹 <em>IF headache AND fever THEN might be flu → prescribe medicine</em>
+        <br>🔹 <em>IF headache AND blurry vision THEN might be eye problem → refer to specialist</em>
+        <br><br>
+        An Expert System works the same way — it's a computer program that uses <strong>IF-THEN rules</strong> to make decisions like an expert!
+    </div>
+
+    <div class="highlight-box">
+        <h4>📖 Simple Definition:</h4>
+        <p>An <strong>Expert System</strong> is one of the oldest and most trusted types of AI. It captures the knowledge of a human expert as a set of <strong>rules</strong>, and uses those rules to make smart decisions.</p>
+    </div>
+
+    <h3>🧱 3 Building Blocks of an Expert System:</h3>
+
+    <div class="highlight-box green">
+        <h4>1️⃣ Facts (What the system KNOWS)</h4>
+        <p>A <strong>Fact</strong> is a piece of information. Like a card with details on it.</p>
+        <pre><code><span class="comment">// Example Fact: Information about one email</span>
+EmailFact:
+    sender  = "boss@company.com"
+    subject = "Meeting Tomorrow"
+    body    = "Please attend the meeting at 3 PM."</code></pre>
+    </div>
+
+    <div class="highlight-box blue">
+        <h4>2️⃣ Rules (How it THINKS)</h4>
+        <p>A <strong>Rule</strong> is an IF-THEN statement that tells the system what to do.</p>
+        <pre><code><span class="rule-if">IF</span> sender is in my VIP list
+<span class="rule-then">THEN</span> mark email as IMPORTANT ⭐ and move to Important folder 📁
+
+<span class="rule-if">IF</span> email contains "win a prize" AND "click here"
+<span class="rule-then">THEN</span> mark email as SPAM 🗑️ and move to Spam folder</code></pre>
+    </div>
+
+    <div class="highlight-box orange">
+        <h4>3️⃣ Knowledge Engine (The BRAIN)</h4>
+        <p>The <strong>Knowledge Engine</strong> is the brain that:</p>
+        <ul>
+            <li>📥 Receives Facts (email information)</li>
+            <li>🔍 Checks which Rules match those facts</li>
+            <li>⚡ Fires (runs) the matching rules</li>
+            <li>📤 Produces a result (classification + action)</li>
+        </ul>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 6: OUR PROJECT OVERVIEW                     -->
+<!-- ============================================================ -->
+<div class="section" id="project-overview">
+    <h2>📧 Section 6: Our Project — Email Desktop Agent</h2>
+
+    <div class="analogy">
+        <span class="emoji-big">📮</span>
+        <strong>Imagine a super smart mail sorter at a post office:</strong>
+        <br>1️⃣ It picks up every new letter (email)
+        <br>2️⃣ It reads who sent it and what it says
+        <br>3️⃣ It uses a rulebook to decide: Is this Spam? Important? Newsletter?
+        <br>4️⃣ It puts the letter in the correct folder
+        <br>5️⃣ If it's important, it sends a quick "I got your message!" reply
+        <br>6️⃣ It checks if the post office (computer) is getting too full
+        <br>7️⃣ It keeps doing this every 2 minutes, forever! ♾️
+    </div>
+
+    <h3>🎯 What Does This Project Do?</h3>
+    <table>
+        <tr><th>Feature</th><th>What It Means</th></tr>
+        <tr><td>📨 Email Reading</td><td>Connects to your Gmail/Outlook and reads new emails</td></tr>
+        <tr><td>🏷️ Smart Classification</td><td>Labels emails as: Spam 🗑️, Important ⭐, Newsletter 📰, or General 📬</td></tr>
+        <tr><td>📁 Auto-Organize</td><td>Moves emails to the right folder automatically</td></tr>
+        <tr><td>⭐ Flag Important</td><td>Stars/flags urgent emails so you see them first</td></tr>
+        <tr><td>✉️ Auto-Reply</td><td>Sends "I got your email" reply to important senders</td></tr>
+        <tr><td>💻 System Monitor</td><td>Watches RAM and CPU — pauses if computer is too busy</td></tr>
+        <tr><td>🖥️ GUI Window</td><td>Beautiful visual window with stats, email list, and settings</td></tr>
+        <tr><td>📊 Statistics</td><td>Tracks how many emails were processed, spam found, etc.</td></tr>
+        <tr><td>💾 Data Saving</td><td>Saves everything to a JSON file so you can review later</td></tr>
+    </table>
+
+    <h3>🏗️ How Was This Project Built?</h3>
+    <ul>
+        <li>🐍 <strong>Language:</strong> Python</li>
+        <li>🧠 <strong>AI Framework:</strong> Experta (Expert System)</li>
+        <li>📧 <strong>Email Protocols:</strong> IMAP (reading) + SMTP (sending)</li>
+        <li>🖥️ <strong>GUI:</strong> Tkinter (built into Python)</li>
+        <li>💻 <strong>System Monitoring:</strong> psutil library</li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 7: ALL FILES EXPLAINED                      -->
+<!-- ============================================================ -->
+<div class="section" id="files-explained">
+    <h2>📂 Section 7: All Project Files Explained</h2>
+
+    <p>Our project has <strong>6 files</strong> + <strong>2 auto-generated files</strong>. Let's look at each one! 👇</p>
+
+    <h3>🗂️ Project Folder Structure:</h3>
+    <pre><code>📁 Desktop Agent/
+│
+├── 🧠 email_desktop_agent.py    ← THE BRAIN (main agent with all the rules)
+├── 🖥️ gui_agent.py              ← THE FACE (visual window to control the agent)
+├── ⚙️ config.py                  ← THE SETTINGS (your email, passwords, keywords)
+├── 🔧 email_utils.py             ← THE TOOLBOX (small helper functions)
+├── 📦 requirements.txt           ← THE SHOPPING LIST (libraries to install)
+├── 📖 README.md                  ← THE GUIDE (documentation)
+│
+├── 📝 email_agent.log            ← Auto-created: Agent's diary of what it did
+└── 💾 email_agent_data.json      ← Auto-created: Saved statistics &amp; results</code></pre>
+
+    <div class="file-map">
+        <!-- File 1: email_desktop_agent.py -->
+        <div class="file-card">
+            <div class="file-name">🧠 email_desktop_agent.py</div>
+            <div class="file-role">The Brain — Main Agent File</div>
+            <p>This is the <strong>MOST important file</strong>. It contains:</p>
+            <ul>
+                <li>The <strong>Expert System rules</strong> (spam detection, importance, newsletters)</li>
+                <li>The <strong>EmailDesktopAgent</strong> class (the brain)</li>
+                <li>The <strong>EmailConnectionManager</strong> class (reads and sends emails)</li>
+                <li>The <strong>AgentController</strong> class (the manager that runs everything)</li>
+            </ul>
+            <p>📏 <strong>~450 lines of code</strong></p>
+        </div>
+
+        <!-- File 2: gui_agent.py -->
+        <div class="file-card">
+            <div class="file-name">🖥️ gui_agent.py</div>
+            <div class="file-role">The Face — Visual Window (GUI)</div>
+            <p>Creates a <strong>visual window</strong> with 4 tabs:</p>
+            <ul>
+                <li>📊 <strong>Dashboard</strong> — Statistics and system resource bars</li>
+                <li>📧 <strong>Emails</strong> — Color-coded table of classified emails</li>
+                <li>📝 <strong>Actions Log</strong> — Live log of everything the agent does</li>
+                <li>⚙️ <strong>Settings</strong> — Change settings without editing code</li>
+            </ul>
+            <p>📏 <strong>~350 lines of code</strong></p>
+        </div>
+
+        <!-- File 3: config.py -->
+        <div class="file-card">
+            <div class="file-name">⚙️ config.py</div>
+            <div class="file-role">The Settings — Configuration File</div>
+            <p>Contains <strong>ALL settings</strong> you need to customize:</p>
+            <ul>
+                <li>📧 Email address &amp; password</li>
+                <li>🔌 Server addresses (IMAP/SMTP)</li>
+                <li>💻 Safety limits (max memory %)</li>
+                <li>⭐ VIP sender list</li>
+                <li>🗑️ Spam keywords &amp; Newsletter keywords</li>
+                <li>✉️ Auto-reply message</li>
+            </ul>
+            <p>📏 <strong>~60 lines of settings</strong></p>
+        </div>
+
+        <!-- File 4: email_utils.py -->
+        <div class="file-card">
+            <div class="file-name">🔧 email_utils.py</div>
+            <div class="file-role">The Toolbox — Helper Functions</div>
+            <p>Small <strong>utility tools</strong> used by other files:</p>
+            <ul>
+                <li>✅ <code>is_valid_email()</code> — Check if email is valid</li>
+                <li>📧 <code>extract_email_from_header()</code> — Get email from header</li>
+                <li>✂️ <code>truncate_text()</code> — Shorten long text</li>
+                <li>📏 <code>format_file_size()</code> — Convert bytes to KB/MB</li>
+                <li>💻 <code>get_system_status()</code> — Check computer health</li>
+                <li>📅 <code>parse_email_date()</code> — Read email dates</li>
+            </ul>
+            <p>📏 <strong>~100 lines of code</strong></p>
+        </div>
+
+        <!-- File 5: requirements.txt -->
+        <div class="file-card">
+            <div class="file-name">📦 requirements.txt</div>
+            <div class="file-role">The Shopping List — Libraries to Install</div>
+            <p>Lists the <strong>external libraries</strong> our project needs:</p>
+            <ul>
+                <li>🧠 <strong>experta</strong> — Expert system framework</li>
+                <li>💻 <strong>psutil</strong> — System monitoring tool</li>
+            </ul>
+            <p>📏 <strong>2 libraries</strong></p>
+        </div>
+
+        <!-- File 6: email_agent_data.json -->
+        <div class="file-card">
+            <div class="file-name">💾 email_agent_data.json</div>
+            <div class="file-role">The Saved Data — Statistics &amp; Results</div>
+            <p><strong>Auto-created</strong> when the agent runs. Stores:</p>
+            <ul>
+                <li>📊 Statistics (total processed, spam count, etc.)</li>
+                <li>🏷️ Email classifications (which email got which label)</li>
+                <li>🕐 When the agent last ran</li>
+                <li>🔢 How many cycles were completed</li>
+            </ul>
+            <p>📏 <strong>JSON format</strong></p>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 8: HOW FILES ARE CONNECTED                  -->
+<!-- ============================================================ -->
+<div class="section" id="files-connected">
+    <h2>🔗 Section 8: How Files Are Connected To Each Other</h2>
+
+    <div class="analogy">
+        <span class="emoji-big">🧩</span>
+        <strong>Think of it like a team of workers:</strong>
+        <br>⚙️ <strong>config.py</strong> = The Boss's Instructions (tells everyone what settings to use)
+        <br>🔧 <strong>email_utils.py</strong> = The Tool Shed (gives tools anyone can borrow)
+        <br>🧠 <strong>email_desktop_agent.py</strong> = The Main Worker (does the actual job)
+        <br>🖥️ <strong>gui_agent.py</strong> = The Receptionist (shows what's happening in a nice window)
+    </div>
+
+    <h3>📊 Connection Diagram:</h3>
+
+    <div class="connection-diagram">
+        <p style="color:#93c5fd; font-weight:600; margin-bottom:12px;">👇 Who imports (uses) who? 👇</p>
+
+        <div class="conn-row">
+            <div class="conn-box config">⚙️ config.py<br><small>Settings</small></div>
+        </div>
+        <div class="conn-row"><span class="conn-arrow">⬇️ used by ⬇️</span></div>
+        <div class="conn-row">
+            <div class="conn-box main">🧠 email_desktop_agent.py<br><small>Main Brain</small></div>
+            <span class="conn-arrow" style="color: rgba(255,255,255,0.15);">───</span>
+            <div class="conn-box utils">🔧 email_utils.py<br><small>Helper Tools</small></div>
+        </div>
+        <div class="conn-row"><span class="conn-arrow">⬇️ used by ⬇️</span></div>
+        <div class="conn-row">
+            <div class="conn-box gui">🖥️ gui_agent.py<br><small>Visual Window</small></div>
+        </div>
+        <div class="conn-row"><span class="conn-arrow">⬇️ creates ⬇️</span></div>
+        <div class="conn-row">
+            <div class="conn-box data">💾 email_agent_data.json<br><small>Saved Data</small></div>
+            <span class="conn-arrow" style="color: rgba(255,255,255,0.15);">───</span>
+            <div class="conn-box data">📝 email_agent.log<br><small>Agent Diary</small></div>
+        </div>
+    </div>
+
+    <h3>📝 How Exactly They Connect:</h3>
+
+    <table>
+        <tr><th>File</th><th>Imports From</th><th>Why?</th></tr>
+        <tr>
+            <td>🧠 email_desktop_agent.py</td>
+            <td>⚙️ config.py</td>
+            <td>Gets all settings (email address, passwords, keywords, limits)</td>
+        </tr>
+        <tr>
+            <td>🧠 email_desktop_agent.py</td>
+            <td>📦 experta, psutil, imaplib, smtplib</td>
+            <td>Uses expert system, system monitoring, email protocols</td>
+        </tr>
+        <tr>
+            <td>🖥️ gui_agent.py</td>
+            <td>🧠 email_desktop_agent.py</td>
+            <td>Gets the AgentController, EmailFact, SystemStatus classes</td>
+        </tr>
+        <tr>
+            <td>🖥️ gui_agent.py</td>
+            <td>🔧 email_utils.py</td>
+            <td>Uses <code>get_system_status()</code> for resource monitoring</td>
+        </tr>
+        <tr>
+            <td>🖥️ gui_agent.py</td>
+            <td>⚙️ config.py</td>
+            <td>Reads settings to show in the Settings tab</td>
+        </tr>
+    </table>
+
+    <div class="highlight-box orange">
+        <h4>📌 Key Takeaway:</h4>
+        <p><code>config.py</code> is like the <strong>root</strong> — everyone reads from it.<br>
+        <code>email_desktop_agent.py</code> is the <strong>core/brain</strong> — does all the real work.<br>
+        <code>gui_agent.py</code> is the <strong>front-end</strong> — makes it look nice and user-friendly.<br>
+        <code>email_utils.py</code> is the <strong>helper</strong> — provides useful small tools.</p>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 9: FLOWCHART DIAGRAM                        -->
+<!-- ============================================================ -->
+<div class="section" id="flowchart">
+    <h2>📊 Section 9: Project Flowchart — How The Agent Works</h2>
+
+    <p>This flowchart shows exactly what happens from the moment you start the agent until it finishes processing emails. Follow the arrows! ⬇️</p>
+
+    <div class="flowchart">
+        <div class="flow-box start">
+            <div class="flow-title">🟢 START: User Runs Program</div>
+            <div class="flow-desc">python gui_agent.py (or email_desktop_agent.py)</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">📖 Step 1: Load Settings</div>
+            <div class="flow-desc">Read config.py → Get email, password, keywords, limits</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">🔌 Step 2: Connect to Email Server</div>
+            <div class="flow-desc">Use IMAP to connect to Gmail/Outlook securely (SSL)</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box decision">
+            <div class="flow-title">❓ Step 3: Connection Successful?</div>
+            <div class="flow-desc">YES → Continue &nbsp;|&nbsp; NO → Show error, stop</div>
+        </div>
+        <div class="flow-arrow">⬇️ YES</div>
+
+        <div class="flow-box" style="border-color: #60a5fa; background: rgba(96,165,250,0.12);">
+            <div class="flow-title">🔄 Step 4: START MAIN LOOP (repeats every 2 min)</div>
+            <div class="flow-desc">This is the heart of the agent — it keeps running!</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">💻 Step 4a: Check System Resources</div>
+            <div class="flow-desc">Is RAM &lt; 90%? Is CPU OK? If YES → continue. If NO → pause and clean.</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">📬 Step 4b: Fetch New Emails</div>
+            <div class="flow-desc">Search INBOX for UNSEEN (unread) emails. Get up to 10 at a time.</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box decision">
+            <div class="flow-title">❓ Step 4c: Any New Emails?</div>
+            <div class="flow-desc">YES → Process them &nbsp;|&nbsp; NO → Wait and check again later</div>
+        </div>
+        <div class="flow-arrow">⬇️ YES</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">📝 Step 4d: Create Facts for Each Email</div>
+            <div class="flow-desc">For each email → Create an EmailFact with: sender, subject, body, date, etc.</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box" style="border-color: #34d399; background: rgba(52,211,153,0.12);">
+            <div class="flow-title">🧠 Step 4e: Run Expert System Rules</div>
+            <div class="flow-desc">The Experta engine checks ALL rules against ALL facts and fires matching ones!</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">🏷️ Step 4f: Classify Each Email</div>
+            <div class="flow-desc">
+                🗑️ Spam? (has spam words) → Move to Spam<br>
+                ⭐ Important? (VIP sender or urgent words) → Flag &amp; Move to Important<br>
+                📰 Newsletter? (has "unsubscribe", noreply) → Move to Newsletters<br>
+                📬 General? (nothing special) → Keep in Inbox
+            </div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">⚡ Step 4g: Execute Actions</div>
+            <div class="flow-desc">Move emails to folders, add flags/stars, send auto-replies</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box action">
+            <div class="flow-title">💾 Step 4h: Save Data &amp; Statistics</div>
+            <div class="flow-desc">Save results to email_agent_data.json, write to log file</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box" style="border-color: #60a5fa; background: rgba(96,165,250,0.12);">
+            <div class="flow-title">⏳ Step 4i: Wait 2 Minutes, Then Go Back to Step 4a</div>
+            <div class="flow-desc">Loop continues until user clicks STOP or presses Ctrl+C</div>
+        </div>
+        <div class="flow-arrow">⬇️ (User clicks STOP)</div>
+
+        <div class="flow-box end">
+            <div class="flow-title">🔴 STOP: Shutdown Gracefully</div>
+            <div class="flow-desc">Save data → Disconnect from email → Print summary → Exit</div>
+        </div>
+    </div>
+
+    <h3>🧠 Expert System Rules — Decision Flowchart:</h3>
+    <p>When an email arrives, the rules check in this order (highest priority first):</p>
+
+    <div class="flowchart">
+        <div class="flow-box" style="border-color: #fbbf24;">
+            <div class="flow-title">📨 New Email Arrives</div>
+        </div>
+        <div class="flow-arrow">⬇️</div>
+
+        <div class="flow-box decision">
+            <div class="flow-title">Rule 4 (Priority 80): Is sender a VIP? Or has urgent words?</div>
+            <div class="flow-desc">YES → ⭐ Mark as IMPORTANT (priority 1-3) → Move to Important folder</div>
+        </div>
+        <div class="flow-arrow">⬇️ NO</div>
+
+        <div class="flow-box decision">
+            <div class="flow-title">Rule 3 (Priority 50): Has 2+ spam keywords?</div>
+            <div class="flow-desc">YES → 🗑️ Mark as SPAM (priority 5) → Move to Spam folder</div>
+        </div>
+        <div class="flow-arrow">⬇️ NO</div>
+
+        <div class="flow-box decision">
+            <div class="flow-title">Rule 5 (Priority 40): Has newsletter signals?</div>
+            <div class="flow-desc">YES → 📰 Mark as NEWSLETTER (priority 4) → Move to Newsletters folder</div>
+        </div>
+        <div class="flow-arrow">⬇️ NO</div>
+
+        <div class="flow-box" style="border-color: #6b7280;">
+            <div class="flow-title">Rule 7 (Priority 10): Default → 📬 GENERAL</div>
+            <div class="flow-desc">Nothing matched, keep in INBOX (priority 3)</div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 10: TOOLS, FRAMEWORKS & LIBRARIES           -->
+<!-- ============================================================ -->
+<div class="section" id="tools-libraries">
+    <h2>🛠️ Section 10: Tools, Frameworks &amp; Libraries Used</h2>
+
+    <h3>🐍 Main Language: Python</h3>
+    <div class="highlight-box green">
+        <p>Python is a programming language that is very easy to read and write. It looks almost like English! Python is one of the most popular languages for AI projects because it has thousands of ready-made libraries (tools) that save time.</p>
+    </div>
+
+    <h3>📦 External Libraries (Need to Install):</h3>
+    <div class="lib-grid">
+        <div class="lib-card">
+            <div class="lib-type">🧠 AI / Expert System Framework</div>
+            <div class="lib-name">Experta</div>
+            <p>The <strong>brain</strong> of our project! Experta is a Python library for building Expert Systems. It lets us write <strong>IF-THEN rules</strong> in Python. When we give it facts (email information), it automatically checks which rules match and fires them.</p>
+            <br>
+            <strong>Key Parts We Use:</strong>
+            <ul>
+                <li><code>Fact</code> — A class to store pieces of information</li>
+                <li><code>KnowledgeEngine</code> — The brain that processes facts using rules</li>
+                <li><code>Rule</code> — Decorator to define IF-THEN rules</li>
+                <li><code>DefFacts</code> — Create initial facts when engine starts</li>
+                <li><code>MATCH</code> — Capture values from facts to use in rules</li>
+                <li><code>NOT</code> — Check that a fact does NOT exist</li>
+                <li><code>P()</code> — Predicate (custom test/condition in a rule)</li>
+            </ul>
+            <p>📥 Install: <code>pip install experta</code></p>
+        </div>
+
+        <div class="lib-card">
+            <div class="lib-type">💻 System Monitoring</div>
+            <div class="lib-name">psutil</div>
+            <p>Short for "process and system utilities." It lets our program check how much <strong>memory (RAM)</strong>, <strong>CPU</strong>, and <strong>disk space</strong> the computer is using. We use it to make sure the agent doesn't overload the computer.</p>
+            <br>
+            <strong>Key Functions We Use:</strong>
+            <ul>
+                <li><code>psutil.virtual_memory()</code> — Check RAM usage</li>
+                <li><code>psutil.cpu_percent()</code> — Check CPU usage</li>
+                <li><code>psutil.disk_usage("/")</code> — Check disk space</li>
+            </ul>
+            <p>📥 Install: <code>pip install psutil</code></p>
+        </div>
+    </div>
+
+    <h3>📚 Built-In Python Libraries (Already Installed with Python):</h3>
+    <div class="lib-grid">
+        <div class="lib-card">
+            <div class="lib-type">📧 Email Reading</div>
+            <div class="lib-name">imaplib</div>
+            <p><strong>IMAP</strong> = Internet Message Access Protocol. This library lets our program <strong>connect to an email server and READ emails</strong>. Like opening your mailbox with a key!</p>
+            <ul>
+                <li><code>IMAP4_SSL()</code> — Connect securely to email server</li>
+                <li><code>.login()</code> — Log in with email/password</li>
+                <li><code>.search()</code> — Find unread emails</li>
+                <li><code>.fetch()</code> — Download an email</li>
+            </ul>
+        </div>
+
+        <div class="lib-card">
+            <div class="lib-type">📤 Email Sending</div>
+            <div class="lib-name">smtplib</div>
+            <p><strong>SMTP</strong> = Simple Mail Transfer Protocol. This library lets our program <strong>send emails</strong>. Like dropping a letter in the outgoing mailbox!</p>
+            <ul>
+                <li><code>SMTP()</code> — Connect to email sending server</li>
+                <li><code>.starttls()</code> — Start encryption (security)</li>
+                <li><code>.login()</code> — Log in</li>
+                <li><code>.sendmail()</code> — Send an email</li>
+            </ul>
+        </div>
+
+        <div class="lib-card">
+            <div class="lib-type">🖥️ GUI (Visual Window)</div>
+            <div class="lib-name">tkinter</div>
+            <p>Python's <strong>built-in GUI library</strong>. It lets us create windows, buttons, tabs, tables, and progress bars. No extra installation needed!</p>
+            <ul>
+                <li><code>tk.Tk()</code> — Create the main window</li>
+                <li><code>ttk.Notebook</code> — Tabbed interface</li>
+                <li><code>ttk.Treeview</code> — Table/list view for emails</li>
+                <li><code>ttk.Progressbar</code> — Resource bars (memory, CPU)</li>
+            </ul>
+        </div>
+
+        <div class="lib-card">
+            <div class="lib-type">🔧 Other Built-in Libraries</div>
+            <div class="lib-name">json, logging, re, threading, etc.</div>
+            <p>More Python tools we use:</p>
+            <ul>
+                <li><code>json</code> — Save/load data in readable format</li>
+                <li><code>logging</code> — Write a diary/log of what happens</li>
+                <li><code>re</code> — Search for text patterns (Regular Expressions)</li>
+                <li><code>threading</code> — Run agent in background so GUI doesn't freeze</li>
+                <li><code>email</code> — Parse email messages (subject, body, attachments)</li>
+                <li><code>datetime</code> — Work with dates and times</li>
+                <li><code>gc</code> — Garbage collector (clean up unused memory)</li>
+                <li><code>os</code> — File and folder operations</li>
+                <li><code>queue</code> — Thread-safe message passing</li>
+            </ul>
+        </div>
+    </div>
+
+    <h3>📡 Protocols Used:</h3>
+    <table>
+        <tr><th>Protocol</th><th>Full Name</th><th>What It Does</th><th>Port</th></tr>
+        <tr><td>📥 IMAP</td><td>Internet Message Access Protocol</td><td>READ emails from server</td><td>993 (SSL)</td></tr>
+        <tr><td>📤 SMTP</td><td>Simple Mail Transfer Protocol</td><td>SEND emails through server</td><td>587 (TLS)</td></tr>
+        <tr><td>🔒 SSL/TLS</td><td>Secure Sockets Layer / Transport Layer Security</td><td>Encrypts data so no one can spy</td><td>—</td></tr>
+    </table>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 11: CODE EXPLANATION                        -->
+<!-- ============================================================ -->
+<div class="section" id="code-explanation">
+    <h2>💻 Section 11: Code Explanation — File by File</h2>
+
+    <!-- ======== config.py ======== -->
+    <h3>📁 File 1: config.py — The Settings File ⚙️</h3>
+    <div class="highlight-box">
+        <p>This is the <strong>control panel</strong> of the project. You edit this file first before running the agent. It contains your email settings, keywords for spam detection, and safety limits.</p>
+    </div>
+
+    <h4>What's Inside:</h4>
+    <pre><code><span class="comment"># 1. EMAIL CREDENTIALS — Your email login info</span>
+<span class="keyword">EMAIL_ADDRESS</span> = <span class="string">"youremail@gmail.com"</span>      <span class="comment"># Your Gmail address</span>
+<span class="keyword">EMAIL_PASSWORD</span> = <span class="string">"xxxx xxxx xxxx xxxx"</span>    <span class="comment"># Gmail App Password (NOT your real password!)</span>
+
+<span class="comment"># 2. SERVER SETTINGS — Where to connect</span>
+<span class="keyword">IMAP_SERVER</span> = <span class="string">"imap.gmail.com"</span>     <span class="comment"># Server for READING emails</span>
+<span class="keyword">IMAP_PORT</span>   = <span class="number">993</span>                  <span class="comment"># Port for secure reading</span>
+<span class="keyword">SMTP_SERVER</span> = <span class="string">"smtp.gmail.com"</span>     <span class="comment"># Server for SENDING emails</span>
+<span class="keyword">SMTP_PORT</span>   = <span class="number">587</span>                  <span class="comment"># Port for secure sending</span>
+
+<span class="comment"># 3. SAFETY LIMITS — Protect your computer</span>
+<span class="keyword">MAX_MEMORY_PERCENT</span> = <span class="number">90</span>    <span class="comment"># If RAM goes above 90%, PAUSE the agent</span>
+<span class="keyword">BATCH_SIZE</span>         = <span class="number">10</span>    <span class="comment"># Process 10 emails at a time max</span>
+<span class="keyword">CHECK_INTERVAL</span>     = <span class="number">120</span>   <span class="comment"># Check for new emails every 120 seconds (2 min)</span>
+
+<span class="comment"># 4. VIP LIST — Emails from these people = IMPORTANT</span>
+<span class="keyword">PRIORITY_SENDERS</span> = [
+    <span class="string">"admin@university.edu.pk"</span>,
+    <span class="string">"supervisor@research.org"</span>,
+    <span class="string">"hr@techcompany.com"</span>,
+]
+
+<span class="comment"># 5. SPAM KEYWORDS — If email has 2+ of these, it's SPAM</span>
+<span class="keyword">SPAM_KEYWORDS</span> = [
+    <span class="string">"win a prize"</span>, <span class="string">"congratulations"</span>, <span class="string">"click here now"</span>,
+    <span class="string">"free money"</span>, <span class="string">"act now"</span>, <span class="string">"verify your account"</span>, ...
+]
+
+<span class="comment"># 6. NEWSLETTER KEYWORDS — If email has these, it's a newsletter</span>
+<span class="keyword">NEWSLETTER_KEYWORDS</span> = [
+    <span class="string">"unsubscribe"</span>, <span class="string">"weekly digest"</span>, <span class="string">"view in browser"</span>, ...
+]
+
+<span class="comment"># 7. AUTO-REPLY — Send "I got your email" to important senders</span>
+<span class="keyword">AUTO_REPLY_ENABLED</span> = <span class="keyword">False</span>   <span class="comment"># Turn ON/OFF auto-replies</span>
+<span class="keyword">AUTO_REPLY_MESSAGE</span> = <span class="string">"Thank you for your email..."</span>
+
+<span class="comment"># 8. FILE PATHS</span>
+<span class="keyword">LOG_FILE</span>  = <span class="string">"email_agent.log"</span>        <span class="comment"># Agent's diary</span>
+<span class="keyword">DATA_FILE</span> = <span class="string">"email_agent_data.json"</span>  <span class="comment"># Saved statistics</span></code></pre>
+
+    <!-- ======== email_utils.py ======== -->
+    <h3>📁 File 2: email_utils.py — The Helper Toolbox 🔧</h3>
+    <div class="highlight-box blue">
+        <p>This file has <strong>small helper functions</strong> that other files use. Like a box of screwdrivers & wrenches — you don't use it alone, but it helps the main worker do the job better.</p>
+    </div>
+
+    <h4>Functions Inside:</h4>
+    <table>
+        <tr><th>Function</th><th>What It Does (Simple)</th><th>Example</th></tr>
+        <tr>
+            <td><code>is_valid_email()</code></td>
+            <td>Checks if a text looks like a real email</td>
+            <td>"test@gmail.com" → ✅ True<br>"hello" → ❌ False</td>
+        </tr>
+        <tr>
+            <td><code>extract_email_from_header()</code></td>
+            <td>Pulls just the email address from a name+email string</td>
+            <td>"John &lt;john@gmail.com&gt;" → "john@gmail.com"</td>
+        </tr>
+        <tr>
+            <td><code>truncate_text()</code></td>
+            <td>Shortens long text with "..." at the end</td>
+            <td>"Hello World" (max 5) → "Hello..."</td>
+        </tr>
+        <tr>
+            <td><code>format_file_size()</code></td>
+            <td>Converts bytes to human-readable KB/MB/GB</td>
+            <td>1048576 → "1.00 MB"</td>
+        </tr>
+        <tr>
+            <td><code>get_system_status()</code></td>
+            <td>Checks computer's memory, CPU, and disk usage</td>
+            <td>Returns: {memory: 65%, cpu: 12%, disk: 45%}</td>
+        </tr>
+        <tr>
+            <td><code>sanitize_folder_name()</code></td>
+            <td>Makes folder names safe (removes special characters)</td>
+            <td>"My/Folder" → "My_Folder"</td>
+        </tr>
+        <tr>
+            <td><code>parse_email_date()</code></td>
+            <td>Converts email date text to a Python date object</td>
+            <td>"Fri, 06 Mar 2026" → datetime object</td>
+        </tr>
+        <tr>
+            <td><code>create_email_summary()</code></td>
+            <td>Creates a nice text summary of an email + its classification</td>
+            <td>Returns formatted text about the email</td>
+        </tr>
+    </table>
+
+    <!-- ======== email_desktop_agent.py ======== -->
+    <h3>📁 File 3: email_desktop_agent.py — The Main Brain 🧠</h3>
+    <div class="highlight-box" style="border-left-color: #34d399; background: rgba(52,211,153,0.08);">
+        <p>This is the <strong>MOST IMPORTANT file</strong> in the project. It contains the expert system, the email connection manager, and the controller that runs everything. Let's break it into parts:</p>
+    </div>
+
+    <h4>Part A: Imports (Lines 1-90)</h4>
+    <p>The file starts by importing all the tools it needs:</p>
+    <pre><code><span class="keyword">from</span> experta <span class="keyword">import</span> *     <span class="comment"># Expert system (rules, facts, engine)</span>
+<span class="keyword">import</span> imaplib              <span class="comment"># Read emails</span>
+<span class="keyword">import</span> smtplib              <span class="comment"># Send emails</span>
+<span class="keyword">import</span> email                <span class="comment"># Parse email content</span>
+<span class="keyword">import</span> psutil               <span class="comment"># Check system health</span>
+<span class="keyword">import</span> json                 <span class="comment"># Save data</span>
+<span class="keyword">import</span> logging              <span class="comment"># Write diary/log</span>
+<span class="keyword">import</span> threading            <span class="comment"># Background processing</span>
+<span class="keyword">import</span> gc                   <span class="comment"># Clean up memory</span>
+<span class="keyword">from</span> config <span class="keyword">import</span> (       <span class="comment"># All our settings</span>
+    EMAIL_ADDRESS, EMAIL_PASSWORD, IMAP_SERVER, ...
+)</code></pre>
+
+    <h4>Part B: Logging Setup (Lines 91-115)</h4>
+    <p>Sets up the agent's "diary" that records everything it does:</p>
+    <pre><code><span class="comment"># Create a logger that writes to both a FILE and the SCREEN</span>
+logger = logging.getLogger(<span class="string">"EmailDesktopAgent"</span>)
+logger.setLevel(logging.INFO)
+
+<span class="comment"># Write to file: email_agent.log</span>
+file_handler = logging.FileHandler(<span class="string">"email_agent.log"</span>)
+
+<span class="comment"># Also print to screen (console)</span>
+console_handler = logging.StreamHandler()
+
+<span class="comment"># Format: [2026-03-06 10:00:00] INFO - Checked emails</span>
+log_format = logging.Formatter(<span class="string">"[%(asctime)s] %(levelname)s - %(message)s"</span>)</code></pre>
+
+    <h4>Part C: Facts — What the Agent Knows (Lines 116-180)</h4>
+    <p>Three types of "cards" (facts) that store information:</p>
+
+    <div class="rule-card">
+        <div class="rule-name">📧 EmailFact</div>
+        <p>Stores info about ONE email: <code>msg_id</code>, <code>sender</code>, <code>subject</code>, <code>body</code>, <code>date_str</code>, <code>has_attach</code>, <code>is_read</code>, <code>size</code></p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">💻 SystemStatus</div>
+        <p>Stores computer health: <code>memory_percent</code>, <code>cpu_percent</code></p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">🏷️ EmailClassification</div>
+        <p>Stores the label given to an email: <code>msg_id</code>, <code>category</code>, <code>priority</code>, <code>action</code>, <code>folder</code></p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">✅ ProcessingComplete</div>
+        <p>A signal that says "I'm done with this email!" — prevents processing the same email twice.</p>
+    </div>
+
+    <h4>Part D: The Expert System Rules — The Brain 🧠 (Lines 181-430)</h4>
+    <p>This is the <code>EmailDesktopAgent</code> class with 7 rules:</p>
+
+    <div class="rule-card">
+        <div class="rule-name">📌 Rule 1: Startup (@DefFacts) — Priority: Auto</div>
+        <p><span class="rule-if">WHEN:</span> Engine starts up</p>
+        <p><span class="rule-then">THEN:</span> Check computer's memory and CPU, log "Agent waking up"</p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">🛑 Rule 2: Memory Safety — Priority: Auto</div>
+        <p><span class="rule-if">IF:</span> memory_percent > 90% (MAX_MEMORY_PERCENT)</p>
+        <p><span class="rule-then">THEN:</span> Run garbage collector → Clean memory → If still high, STOP processing</p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">🗑️ Rule 3: Spam Detection — Priority: 50 (Medium)</div>
+        <p><span class="rule-if">IF:</span> email's subject+body contains 2 or more SPAM_KEYWORDS</p>
+        <p><span class="rule-then">THEN:</span> Classify as "spam" (priority 5) → Move to Spam folder</p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">⭐ Rule 4: Important Email — Priority: 80 (HIGH — Runs First!)</div>
+        <p><span class="rule-if">IF:</span> sender is in PRIORITY_SENDERS <strong>OR</strong> subject/body has urgent words like "urgent", "asap", "deadline"</p>
+        <p><span class="rule-then">THEN:</span> Classify as "important" (priority 1-3) → Flag email ⭐ → Move to Important folder</p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">📰 Rule 5: Newsletter Detection — Priority: 40 (Low)</div>
+        <p><span class="rule-if">IF:</span> email has newsletter keywords OR sender is "noreply", "newsletter", etc.</p>
+        <p><span class="rule-then">THEN:</span> Classify as "newsletter" (priority 4) → Move to Newsletters folder</p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">✉️ Rule 6: Auto-Reply — Priority: 20 (Very Low)</div>
+        <p><span class="rule-if">IF:</span> email was classified as "important" AND auto-reply is enabled</p>
+        <p><span class="rule-then">THEN:</span> Send an auto-reply saying "I got your email"</p>
+    </div>
+    <div class="rule-card">
+        <div class="rule-name">📬 Rule 7: Default / General — Priority: 10 (LOWEST — Last Resort)</div>
+        <p><span class="rule-if">IF:</span> no other rule matched this email</p>
+        <p><span class="rule-then">THEN:</span> Classify as "general" (priority 3) → Keep in INBOX</p>
+    </div>
+
+    <div class="highlight-box orange">
+        <h4>⚡ How "Salience" (Priority) Works:</h4>
+        <p>Each rule has a <code>salience</code> number. HIGHER number = runs FIRST. So the rules fire in this order:</p>
+        <ol>
+            <li>⭐ Important Detection (80) — checked first!</li>
+            <li>🗑️ Spam Detection (50)</li>
+            <li>📰 Newsletter Detection (40)</li>
+            <li>✉️ Auto-Reply (20)</li>
+            <li>📬 Default/General (10) — only if nothing else matched</li>
+        </ol>
+    </div>
+
+    <h4>Part E: EmailConnectionManager (Lines 431-650)</h4>
+    <p>This class handles all the <strong>email server connections</strong>:</p>
+    <table>
+        <tr><th>Method</th><th>What It Does</th></tr>
+        <tr><td><code>connect_imap()</code></td><td>🔌 Connect to email server for READING (IMAP + SSL)</td></tr>
+        <tr><td><code>connect_smtp()</code></td><td>🔌 Connect to email server for SENDING (SMTP + TLS)</td></tr>
+        <tr><td><code>disconnect()</code></td><td>🔓 Close all connections safely</td></tr>
+        <tr><td><code>fetch_unread_emails()</code></td><td>📬 Get new unread emails from Inbox (up to BATCH_SIZE)</td></tr>
+        <tr><td><code>move_email()</code></td><td>📁 Move an email to a different folder</td></tr>
+        <tr><td><code>flag_email()</code></td><td>⭐ Add a star/flag to an email</td></tr>
+        <tr><td><code>send_email()</code></td><td>✉️ Send an email (used for auto-replies)</td></tr>
+    </table>
+
+    <h4>Part F: AgentController — The Manager (Lines 651-850)</h4>
+    <p>The "boss" that coordinates everything:</p>
+    <table>
+        <tr><th>Method</th><th>What It Does</th></tr>
+        <tr><td><code>start()</code></td><td>🚀 Start the agent (connect → run main loop)</td></tr>
+        <tr><td><code>stop()</code></td><td>🛑 Stop gracefully (save data → disconnect → print summary)</td></tr>
+        <tr><td><code>_run_cycle()</code></td><td>🔄 One round of: fetch → classify → act → clean up</td></tr>
+        <tr><td><code>_execute_actions()</code></td><td>⚡ Does what the expert system decided (move, flag, reply)</td></tr>
+        <tr><td><code>_check_system_resources()</code></td><td>💻 Checks if RAM/CPU are OK to continue</td></tr>
+        <tr><td><code>_save_data()</code></td><td>💾 Saves stats to JSON file</td></tr>
+        <tr><td><code>_print_stats()</code></td><td>📊 Prints a summary report when stopping</td></tr>
+    </table>
+
+    <!-- ======== gui_agent.py ======== -->
+    <h3>📁 File 4: gui_agent.py — The Visual Window 🖥️</h3>
+    <div class="highlight-box" style="border-left-color: #c084fc; background: rgba(192,132,252,0.08);">
+        <p>This file creates a <strong>beautiful visual window</strong> so you can control the agent with buttons instead of typing commands. It uses Python's <code>tkinter</code> library.</p>
+    </div>
+
+    <h4>Threading Model (How GUI + Agent Run Together):</h4>
+    <div class="analogy">
+        <span class="emoji-big">🏃‍♂️🏃‍♀️</span>
+        <strong>Imagine two runners:</strong>
+        <br>🏃‍♂️ <strong>Runner 1 (Main Thread):</strong> The GUI — handles the window, buttons, displays
+        <br>🏃‍♀️ <strong>Runner 2 (Background Thread):</strong> The Agent — fetches emails, classifies, takes actions
+        <br>📬 <strong>They communicate via a "Queue"</strong> (like passing notes back and forth)
+        <br><br>
+        Why? Because if the agent ran on the same thread as the GUI, the window would <strong>freeze</strong> while the agent processes emails!
+    </div>
+
+    <h4>The 4 Tabs in the GUI:</h4>
+    <table>
+        <tr><th>Tab</th><th>What It Shows</th></tr>
+        <tr><td>📊 Dashboard</td><td>6 stat cards (total, spam, important, newsletter, replies, errors) + 3 resource bars (RAM, CPU, Disk)</td></tr>
+        <tr><td>📧 Emails</td><td>Color-coded table: 🔴 Spam (red), 🟢 Important (green), 🔵 Newsletter (blue), ⚪ General (white)</td></tr>
+        <tr><td>📝 Actions Log</td><td>Terminal-style scrolling log — shows everything the agent does in real-time</td></tr>
+        <tr><td>⚙️ Settings</td><td>Edit check interval, batch size, memory limit, auto-reply, VIP senders — without touching config.py</td></tr>
+    </table>
+
+    <h4>Button Bar at Bottom:</h4>
+    <table>
+        <tr><th>Button</th><th>What It Does</th></tr>
+        <tr><td>🔌 Connect</td><td>Connect to your email server (turns header dot green ✅)</td></tr>
+        <tr><td>▶️ Start Agent</td><td>Begin automatic email monitoring (starts background thread)</td></tr>
+        <tr><td>⏹️ Stop Agent</td><td>Stop monitoring (saves data, thread ends)</td></tr>
+        <tr><td>🔄 Refresh</td><td>Manually update dashboard stats and resource bars</td></tr>
+    </table>
+
+    <h4>Key Class: <code>QueueLogHandler</code></h4>
+    <p>A custom log handler that copies the agent's log messages and sends them to the GUI's Actions Log tab via a thread-safe Queue. This way, the GUI shows live updates of what the agent is doing!</p>
+
+    <h4>Key Class: <code>EmailAgentGUI</code></h4>
+    <p>The main class (~300 lines) that:</p>
+    <ul>
+        <li>Creates the window (title, size, centered on screen)</li>
+        <li>Builds all 4 tabs with their content</li>
+        <li>Handles button clicks (Connect, Start, Stop, Refresh)</li>
+        <li>Runs the agent in a background thread</li>
+        <li>Polls the queue every 500ms for updates from the agent</li>
+        <li>Updates the display (stats, email table, resource bars) when new data arrives</li>
+        <li>Handles window close gracefully (stops agent, saves data)</li>
+    </ul>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 12: HOW TO RUN                              -->
+<!-- ============================================================ -->
+<div class="section" id="how-to-run">
+    <h2>🚀 Section 12: How to Run This Project</h2>
+
+    <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+            <h4>Install Python</h4>
+            <p>Download Python 3.8+ from <strong>python.org</strong> and install it. Make sure to check "Add Python to PATH" during installation!</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+            <h4>Install Required Libraries</h4>
+            <p>Open Terminal/Command Prompt and run:</p>
+            <pre><code>pip install -r requirements.txt</code></pre>
+            <p>This installs <strong>experta</strong> and <strong>psutil</strong>.</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+            <h4>Edit config.py</h4>
+            <p>Open <code>config.py</code> and fill in your email address and App Password:</p>
+            <pre><code>EMAIL_ADDRESS = <span class="string">"youremail@gmail.com"</span>
+EMAIL_PASSWORD = <span class="string">"your-app-password"</span></code></pre>
+            <p>⚠️ For Gmail: Use an <strong>App Password</strong>, NOT your regular password!</p>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+            <h4>Run the Agent!</h4>
+            <p><strong>Option A (GUI — Recommended):</strong></p>
+            <pre><code>python gui_agent.py</code></pre>
+            <p><strong>Option B (Command Line):</strong></p>
+            <pre><code>python email_desktop_agent.py</code></pre>
+        </div>
+    </div>
+
+    <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+            <h4>Use the Agent (GUI Mode)</h4>
+            <ol>
+                <li>Click <strong>"Connect"</strong> → Wait for green dot ✅</li>
+                <li>Click <strong>"Start Agent"</strong> → Agent begins monitoring emails</li>
+                <li>Watch the <strong>Dashboard</strong> for stats, <strong>Emails</strong> tab for results</li>
+                <li>Click <strong>"Stop Agent"</strong> when done</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================ -->
+<!--           SECTION 13: FINAL SUMMARY                           -->
+<!-- ============================================================ -->
+<div class="section" id="summary">
+    <h2>✅ Section 13: Final Summary — What Did We Learn?</h2>
+
+    <div class="highlight-box green">
+        <h4>🔑 Key Concepts Covered:</h4>
+        <ol>
+            <li>🤖 <strong>Agent</strong> = A program that can see, think, and act on its own</li>
+            <li>🧠 <strong>Agentic AI</strong> = AI that plans, decides, and completes tasks autonomously</li>
+            <li>🖥️ <strong>Desktop Agent</strong> = An agent that runs on your computer to automate tasks</li>
+            <li>📚 <strong>Expert System</strong> = AI that uses IF-THEN rules (like a doctor's checklist)</li>
+            <li>🧱 <strong>Facts + Rules + Knowledge Engine</strong> = The 3 building blocks of an expert system</li>
+            <li>📧 <strong>IMAP / SMTP</strong> = Protocols for reading / sending emails</li>
+        </ol>
+    </div>
+
+    <div class="highlight-box blue">
+        <h4>📊 Project Summary at a Glance:</h4>
+        <table>
+            <tr><th>Aspect</th><th>Details</th></tr>
+            <tr><td>📛 Project Name</td><td>Email Desktop Agent</td></tr>
+            <tr><td>🐍 Language</td><td>Python 3.x</td></tr>
+            <tr><td>🧠 AI Type</td><td>Expert System (Rule-Based Agent)</td></tr>
+            <tr><td>📦 Framework</td><td>Experta (Python Expert System Library)</td></tr>
+            <tr><td>🖥️ GUI</td><td>tkinter (built-in Python GUI)</td></tr>
+            <tr><td>📧 Email Protocols</td><td>IMAP (read) + SMTP (send) with SSL/TLS encryption</td></tr>
+            <tr><td>💻 System Monitor</td><td>psutil (RAM, CPU, Disk monitoring)</td></tr>
+            <tr><td>📂 Total Files</td><td>6 source files + 2 auto-generated</td></tr>
+            <tr><td>📏 Total Code</td><td>~1000+ lines of Python</td></tr>
+            <tr><td>🔧 Key Features</td><td>Email classification, auto-organize, auto-reply, system safety, GUI, logging</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight-box orange">
+        <h4>🧠 How It All Fits Together (One Sentence Each):</h4>
+        <ul>
+            <li>⚙️ <strong>config.py</strong> → Stores all the settings that every other file reads</li>
+            <li>🔧 <strong>email_utils.py</strong> → Provides small helper tools used by the main agent</li>
+            <li>🧠 <strong>email_desktop_agent.py</strong> → The core brain with expert system rules, email reading/sending, and the main controller</li>
+            <li>🖥️ <strong>gui_agent.py</strong> → Wraps the brain in a beautiful window with tabs, buttons, and live updates</li>
+            <li>📦 <strong>requirements.txt</strong> → Tells Python which libraries to download and install</li>
+            <li>💾 <strong>email_agent_data.json</strong> → The agent saves its work here every time it runs</li>
+        </ul>
+    </div>
+
+    <div class="analogy" style="text-align: center;">
+        <span class="emoji-big">🎉</span>
+        <p style="font-size: 1.2em; color: #fff; font-weight: 600;">
+            That's it! You now understand the complete Email Desktop Agent project from start to finish! 🚀
+        </p>
+        <p style="color: rgba(255,255,255,0.7);">
+            This project demonstrates how an <strong>Agentic AI system</strong> (specifically an Expert System-based Desktop Agent) can automate real-world tasks like email management — using simple IF-THEN rules, safe resource monitoring, and a beautiful visual interface.
+        </p>
+    </div>
+</div>
+
+</div><!-- end .container -->
+
+<!-- ============================================================ -->
+<!--                         FOOTER                                -->
+<!-- ============================================================ -->
+<div class="footer">
+    <p>📧 Email Desktop Agent — Complete Project Documentation</p>
+    <p>Built with Python 🐍 | Experta Expert System 🧠 | Tkinter GUI 🖥️</p>
+    <p style="margin-top: 8px;">Made with ❤️ for learning and understanding</p>
+</div>
+
+</body>
+</html>

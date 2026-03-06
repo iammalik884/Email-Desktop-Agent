@@ -1,0 +1,10 @@
+# Python libraries needed for the Email Desktop Agent
+# Install all at once with: pip install -r requirements.txt
+
+# Experta - The expert system framework (the brain of our agent)
+# It lets us write IF-THEN rules for email classification
+experta
+
+# Psutil - System monitoring (checks memory and CPU usage)
+# Keeps the agent from overloading your computer
+psutil
