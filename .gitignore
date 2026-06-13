@@ -24,3 +24,4 @@ Thumbs.db
 
 # Sensitive - Never commit real credentials
 # config.py is committed with placeholder values only
+agentic_multirag/chroma_db/
